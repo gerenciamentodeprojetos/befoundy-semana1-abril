@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeFoundy — Semana 1 · Abril 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0969d1;--dark:#00003B;--white:#fff;--off:#F2F5FB;
+  --gray:#414141;--lgray:#8A8A9A;--border:#D8E2F0;
+  --green:#1B891B;--red:#BA1204;
+  --font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+}
+body{font-family:var(--font-body);background:var(--off);color:var(--dark);min-height:100vh}
+
+/* ── HEADER ── */
+.site-header{background:var(--dark);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:var(--font-head);font-size:20px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.logo span{color:var(--blue)}
+.header-right{display:flex;align-items:center;gap:14px}
+.week-badge{background:var(--blue);color:#fff;font-family:var(--font-head);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px}
+.theme-badge{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-family:var(--font-head);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+
+/* ── HERO ── */
+.hero{background:var(--blue);padding:48px 40px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero::after{content:'';position:absolute;right:80px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:rgba(0,0,59,.15)}
+.hero-eyebrow{font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px}
+.hero-title{font-family:var(--font-head);font-size:36px;font-weight:800;color:#fff;line-height:1.1;margin-bottom:8px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.7);line-height:1.5;max-width:500px;margin-bottom:24px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+.htag{background:rgba(255,255,255,.15);color:#fff;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;font-family:var(--font-head);letter-spacing:.04em}
+
+/* ── STATS ROW ── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border)}
+.stat{background:var(--white);padding:20px 24px;text-align:center}
+.stat-num{font-family:var(--font-head);font-size:28px;font-weight:800;color:var(--blue);line-height:1}
+.stat-label{font-size:11px;color:var(--lgray);margin-top:4px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+
+/* ── LAYOUT ── */
+.main{max-width:1200px;margin:0 auto;padding:40px 40px 80px}
+.section-title{font-family:var(--font-head);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lgray);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section-title::before{content:'';width:3px;height:14px;background:var(--blue);border-radius:2px}
+
+/* ── DAY BLOCK ── */
+.day-block{margin-bottom:48px}
+.day-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.day-circle{width:52px;height:52px;border-radius:50%;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.day-circle-num{font-family:var(--font-head);font-size:18px;font-weight:800;color:#fff;line-height:1}
+.day-circle-name{font-size:9px;color:rgba(255,255,255,.7);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.day-title{font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--dark)}
+.day-sub{font-size:12px;color:var(--lgray);margin-top:2px}
+.day-grid{display:grid;gap:16px}
+.day-grid.has-stories{grid-template-columns:1fr 360px}
+
+/* ── CONTENT CARD ── */
+.card{background:var(--white);border:.5px solid var(--border);border-radius:16px;overflow:hidden}
+.card-header{padding:16px 20px;border-bottom:.5px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--off)}
+.card-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ci-feed{background:#E6F1FB}
+.ci-reels{background:#FFF3E0}
+.ci-carrossel{background:#F0EEFF}
+.ci-story{background:#E8F5E9}
+.card-header-info{flex:1}
+.card-type{font-family:var(--font-head);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ct-feed{color:#185FA5}
+.ct-reels{color:#E65100}
+.ct-carrossel{color:#534AB7}
+.ct-story{color:#2E7D32}
+.card-title{font-size:14px;font-weight:600;color:var(--dark);margin-top:2px;line-height:1.3}
+.ch-badges{display:flex;gap:5px;margin-top:5px}
+.ch-badge{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:20px}
+.ch-ig{background:#E6F1FB;color:#185FA5}
+.ch-fb{background:#E8F5E9;color:#1B5E20}
+.card-body{padding:20px}
+
+/* ── SECTIONS INSIDE CARD ── */
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--lgray);margin-bottom:6px;font-family:var(--font-head)}
+.field-text{font-size:13px;color:var(--gray);line-height:1.7}
+.field-copy{font-size:13px;color:var(--dark);line-height:1.75;background:var(--off);border-left:3px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0;white-space:pre-line}
+.field-arte{font-size:13px;color:var(--dark);line-height:1.6;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px 14px;font-weight:500}
+.field-hash{font-size:12px;color:var(--blue);line-height:1.8;font-weight:500}
+.field-visual{font-size:12px;color:var(--gray);line-height:1.6;padding:10px 12px;background:#FAFAFA;border-radius:8px;border-left:3px solid var(--lgray);font-style:italic}
+.field-visual::before{content:'🎨 ';font-style:normal}
+.goal-badge{display:inline-flex;align-items:center;gap:6px;background:#EFF6FF;color:var(--blue);font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;font-family:var(--font-head);letter-spacing:.04em}
+
+/* ── ROTEIRO SCENES ── */
+.scene{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 0;border-bottom:.5px solid var(--border)}
+.scene:last-child{border-bottom:none;padding-bottom:0}
+.scene-left{text-align:center}
+.scene-num{font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--blue);line-height:1}
+.scene-time{font-size:10px;color:var(--lgray);font-weight:600;margin-top:2px}
+.scene-type{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:20px;margin-top:4px;display:inline-block;font-family:var(--font-head)}
+.st-g{background:#DBEAFE;color:#1E40AF}
+.st-v{background:#DCFCE7;color:#166534}
+.st-t{background:#EDE9FE;color:#5B21B6}
+.st-c{background:#FEE2E2;color:#991B1B}
+.scene-right{}
+.scene-title{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:5px}
+.scene-dir{font-size:12px;color:var(--gray);line-height:1.6;margin-bottom:7px}
+.scene-fala{font-size:13px;color:var(--dark);line-height:1.7;background:var(--off);border-left:3px solid var(--blue);padding:10px 13px;border-radius:0 8px 8px 0;font-style:italic}
+.scene-tip{font-size:11px;color:#92400E;background:#FEF3C7;padding:7px 10px;border-radius:6px;margin-top:7px;line-height:1.5}
+
+/* ── STORY CARD ── */
+.story-phone{background:var(--white);border:.5px solid var(--border);border-radius:16px;overflow:hidden;height:100%}
+.story-phone-header{background:var(--green);padding:14px 18px;border-bottom:.5px solid var(--border)}
+.story-phone-title{font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.story-phone-sub{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px}
+.story-item{padding:14px 18px;border-bottom:.5px solid var(--border)}
+.story-item:last-child{border-bottom:none}
+.story-num-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.story-bubble{width:22px;height:22px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:10px;font-weight:800;color:#fff;flex-shrink:0}
+.story-type-tag{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:20px;font-family:var(--font-head)}
+.stt-enquete{background:#DBEAFE;color:#1E40AF}
+.stt-bastidor{background:#DCFCE7;color:#166534}
+.stt-dica{background:#FEF3C7;color:#92400E}
+.stt-cta{background:#FEE2E2;color:#991B1B}
+.stt-dado{background:#EDE9FE;color:#5B21B6}
+.story-title-text{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:4px;line-height:1.3}
+.story-desc{font-size:12px;color:var(--gray);line-height:1.55;margin-bottom:5px}
+.story-fala{font-size:12px;color:var(--dark);line-height:1.65;background:var(--off);border-left:3px solid var(--green);padding:8px 10px;border-radius:0 6px 6px 0;font-style:italic}
+
+/* ── DIVIDER ── */
+.week-divider{height:1px;background:var(--border);margin:40px 0}
+
+/* ── PRINT ── */
+@media print{
+  .site-header{position:static}
+  .day-block{page-break-inside:avoid}
+}
+@media(max-width:900px){
+  .day-grid.has-stories{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .main{padding:24px 20px 60px}
+  .hero{padding:32px 20px 28px}
+  .site-header{padding:0 20px}
+  .hero-title{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span>Be</span>Foundy</div>
+  <div class="header-right">
+    <span class="theme-badge">Problema / Dor</span>
+    <span class="week-badge">Semana 1 · Abril 2025</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Planejamento de Conteúdo · Instagram + Facebook</div>
+  <div class="hero-title">Semana 1<br>1 a 4 de Abril</div>
+  <div class="hero-sub">Ativar a dor do público. Mostrar que não aparecer no Google custa clientes toda semana.</div>
+  <div class="hero-tags">
+    <span class="htag">Segunda a Sexta</span>
+    <span class="htag">Instagram + Facebook</span>
+    <span class="htag">1 Reel</span>
+    <span class="htag">2 Posts de Feed</span>
+    <span class="htag">Stories Diários</span>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Dias ativos</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Posts no feed</div></div>
+  <div class="stat"><div class="stat-num">10</div><div class="stat-label">Stories</div></div>
+  <div class="stat"><div class="stat-num">1</div><div class="stat-label">Reel</div></div>
+</div>
+
+<main class="main">
+
+  <!-- ══════════ SEGUNDA 31/03 (abertura da semana) ══════════ -->
+  <div class="section-title">Segunda-feira · 31 de Março</div>
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-circle"><div class="day-circle-num">31</div><div class="day-circle-name">Seg</div></div>
+      <div><div class="day-title">Abertura da semana temática</div><div class="day-sub">Sem post de feed · Apenas stories de aquecimento</div></div>
+    </div>
+    <div class="day-grid has-stories">
+      <div class="card">
+        <div class="card-header" style="background:#F0FDF4">
+          <div class="card-icon ci-story">📱</div>
+          <div class="card-header-info">
+            <div class="card-type ct-story">Stories</div>
+            <div class="card-title">Aquecimento — início do mês temático</div>
+            <div class="ch-badges"><span class="ch-badge ch-ig">Instagram</span><span class="ch-badge ch-fb">Facebook</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <div class="field-label">Story 1 — Preview da semana</div>
+            <div class="field-arte">Fundo azul BeFoundy. Texto centralizado em branco. Emoji de olho.</div>
+            <div class="field-copy" style="margin-top:8px">Essa semana a gente vai falar de algo que pode estar custando clientes pra você todo dia sem você saber. Fica ligado 👀</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Story 2 — Enquete de ativação</div>
+            <div class="field-arte">Fundo branco com borda azul. Enquete centralizada. Fonte grande e bold.</div>
+            <div class="field-copy" style="margin-top:8px">Sua empresa aparece quando alguém pesquisa o que você vende no Google?
+
+✅ Sim, aparece bem
+❌ Não tenho certeza</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-phone">
+        <div class="story-phone-header">
+          <div class="story-phone-title">Resumo dos Stories</div>
+          <div class="story-phone-sub">Segunda · 31/03 · 2 stories</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">1</div><span class="story-type-tag stt-dado">Preview</span></div>
+          <div class="story-title-text">Preview da semana</div>
+          <div class="story-fala">Essa semana a gente vai falar de algo que pode estar custando clientes pra você todo dia sem você saber. Fica ligado 👀</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">2</div><span class="story-type-tag stt-enquete">Enquete</span></div>
+          <div class="story-title-text">Enquete de ativação</div>
+          <div class="story-fala">Sua empresa aparece quando alguém pesquisa o que você vende no Google? ✅ Sim / ❌ Não tenho certeza</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-divider"></div>
+
+  <!-- ══════════ TERÇA 01/04 ══════════ -->
+  <div class="section-title">Terça-feira · 01 de Abril</div>
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-circle"><div class="day-circle-num">01</div><div class="day-circle-name">Ter</div></div>
+      <div><div class="day-title">Post de Feed + Stories</div><div class="day-sub">Feed: imagem estática · Tema: invisibilidade digital</div></div>
+    </div>
+    <div class="day-grid has-stories">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-feed">📷</div>
+            <div class="card-header-info">
+              <div class="card-type ct-feed">Feed — Imagem</div>
+              <div class="card-title">"Sua empresa existe. Mas seus clientes sabem disso?"</div>
+              <div class="ch-badges"><span class="ch-badge ch-ig">Instagram</span><span class="ch-badge ch-fb">Facebook</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <div class="field-label">Texto da arte (aparece na imagem)</div>
+              <div class="field-arte">Sua empresa existe.<br>Mas seus clientes<br>sabem disso?<br><br><small style="font-weight:400;font-size:12px">É investimento em vendas.</small></div>
+            </div>
+            <div class="field">
+              <div class="field-label">Direção visual</div>
+              <div class="field-visual">Metade esquerda escura com texto em branco — metade direita com formas geométricas azul e vermelho BeFoundy no canto superior. Foto de profissional confiante na parte inferior. Fundo branco limpo.</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Copy (legenda do post)</div>
+              <div class="field-copy">Toda semana, centenas de pessoas pesquisam no Google por serviços como o seu.
+
+A pergunta é: elas estão te encontrando — ou encontrando o seu concorrente?
+
+Não aparecer no Google não é só um problema de marketing.
+É dinheiro indo embora. Todo. Dia.
+
+A BeFoundy existe para mudar isso.
+👉 Link na bio para diagnóstico gratuito.</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Hashtags</div>
+              <div class="field-hash">#MarketingDigital #GoogleAds #GoogleMeuNegocio #BeFoundy #PME #EmpreendedorBrasileiro #PresencaDigital #MarketingLocal #NegocioDigital #VendasOnline</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Objetivo</div>
+              <div><span class="goal-badge">⚡ Alcance + Salvamentos + Novos seguidores</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="story-phone">
+        <div class="story-phone-header">
+          <div class="story-phone-title">Stories do Dia</div>
+          <div class="story-phone-sub">Terça · 01/04 · 3 stories</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">1</div><span class="story-type-tag stt-dado">Repost</span></div>
+          <div class="story-title-text">Repost do feed com sticker</div>
+          <div class="story-desc">Republique o post do feed. Adicione sticker "VER POST" e texto:</div>
+          <div class="story-fala">Você está perdendo clientes e não sabe 👆</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">2</div><span class="story-type-tag stt-enquete">Resultado</span></div>
+          <div class="story-title-text">Resultado da enquete de ontem</div>
+          <div class="story-desc">Use o resultado real da enquete de segunda. Fundo azul.</div>
+          <div class="story-fala">X% de vocês não aparece bem no Google. Isso não é falta de sorte — é falta de estratégia. E isso tem solução.</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">3</div><span class="story-type-tag stt-cta">CTA</span></div>
+          <div class="story-title-text">CTA com link</div>
+          <div class="story-desc">Fundo branco. Sticker de link na bio.</div>
+          <div class="story-fala">Se você votou NÃO — a gente pode mudar isso. Link aqui 👆</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-divider"></div>
+
+  <!-- ══════════ QUARTA 02/04 ══════════ -->
+  <div class="section-title">Quarta-feira · 02 de Abril</div>
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-circle"><div class="day-circle-num">02</div><div class="day-circle-name">Qua</div></div>
+      <div><div class="day-title">Só Stories — Bastidores + Dica</div><div class="day-sub">Sem post de feed · Manter presença com conteúdo leve</div></div>
+    </div>
+    <div class="day-grid has-stories">
+      <div class="card">
+        <div class="card-header" style="background:#F0FDF4">
+          <div class="card-icon ci-story">📱</div>
+          <div class="card-header-info">
+            <div class="card-type ct-story">Stories</div>
+            <div class="card-title">Bastidores da equipe + Dica rápida</div>
+            <div class="ch-badges"><span class="ch-badge ch-ig">Instagram</span><span class="ch-badge ch-fb">Facebook</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <div class="field-label">Story 1 — Bastidores</div>
+            <div class="field-arte">Foto real do escritório ou tela com dashboard do Google Ads. Texto por cima em branco.</div>
+            <div class="field-copy" style="margin-top:8px">Mais um dia conectando empresas ao Google 💻 É isso que a gente faz todo dia aqui.</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Story 2 — Dica do dia</div>
+            <div class="field-arte">Fundo azul BeFoundy. Texto em branco centralizado. Ícone de lâmpada.</div>
+            <div class="field-copy" style="margin-top:8px">💡 Dica do dia: responder avaliações no Google — mesmo as negativas — aumenta sua nota no algoritmo. Você faz isso?</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-phone">
+        <div class="story-phone-header">
+          <div class="story-phone-title">Stories do Dia</div>
+          <div class="story-phone-sub">Quarta · 02/04 · 2 stories</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">1</div><span class="story-type-tag stt-bastidor">Bastidor</span></div>
+          <div class="story-title-text">Equipe trabalhando</div>
+          <div class="story-fala">Mais um dia conectando empresas ao Google 💻 É isso que a gente faz todo dia aqui.</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">2</div><span class="story-type-tag stt-dica">Dica</span></div>
+          <div class="story-title-text">Dica sobre avaliações</div>
+          <div class="story-fala">💡 Responder avaliações no Google — mesmo as negativas — aumenta sua nota no algoritmo. Você faz isso?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-divider"></div>
+
+  <!-- ══════════ QUINTA 03/04 — REEL ══════════ -->
+  <div class="section-title">Quinta-feira · 03 de Abril · <span style="color:var(--red)">REEL 01</span></div>
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-circle" style="background:var(--red)"><div class="day-circle-num">03</div><div class="day-circle-name">Qui</div></div>
+      <div><div class="day-title">Reel 01 — "3 sinais que você está perdendo clientes no Google"</div><div class="day-sub">30 segundos · Talking head + texto animado · Alto potencial viral</div></div>
+    </div>
+    <div class="day-grid has-stories">
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- REEL CARD -->
+        <div class="card">
+          <div class="card-header" style="background:#FFF7ED">
+            <div class="card-icon ci-reels">🎬</div>
+            <div class="card-header-info">
+              <div class="card-type ct-reels">Reels · 30 segundos</div>
+              <div class="card-title">"3 sinais de que você está perdendo clientes no Google agora"</div>
+              <div class="ch-badges"><span class="ch-badge ch-ig">Instagram</span><span class="ch-badge ch-fb">Facebook</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+
+            <div class="field">
+              <div class="field-label">Direção geral</div>
+              <div class="field-visual">Talking head com fundo azul BeFoundy ou branco limpo. Textos animados grandes no centro da tela para cada sinal. Cortes secos entre os sinais. Ritmo acelerado. Trilha: urgente/energética em baixo volume.</div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Roteiro — Cena a cena</div>
+
+              <div class="scene">
+                <div class="scene-left">
+                  <div class="scene-num">01</div>
+                  <div class="scene-time">0–3s</div>
+                  <div><span class="scene-type st-g">Gancho</span></div>
+                </div>
+                <div class="scene-right">
+                  <div class="scene-title">Abertura de impacto — câmera no rosto</div>
+                  <div class="scene-dir">Olha direto para a câmera com expressão séria. Pausa de 0,5s antes de falar.</div>
+                  <div class="scene-fala">Para tudo. Você está perdendo clientes agora e nem sabe.</div>
+                </div>
+              </div>
+
+              <div class="scene">
+                <div class="scene-left">
+                  <div class="scene-num">02</div>
+                  <div class="scene-time">3–8s</div>
+                  <div><span class="scene-type st-t">Texto</span></div>
+                </div>
+                <div class="scene-right">
+                  <div class="scene-title">Sinal 1 — texto animado</div>
+                  <div class="scene-dir">Texto grande: "SINAL 1" seguido da frase. Voz por cima.</div>
+                  <div class="scene-fala">Sinal número 1: sua empresa não aparece quando alguém pesquisa o que você vende.</div>
+                </div>
+              </div>
+
+              <div class="scene">
+                <div class="scene-left">
+                  <div class="scene-num">03</div>
+                  <div class="scene-time">8–15s</div>
+                  <div><span class="scene-type st-t">Texto</span></div>
+                </div>
+                <div class="scene-right">
+                  <div class="scene-title">Sinais 2 e 3 — ritmo rápido</div>
+                  <div class="scene-dir">Cards animados. Corte rápido entre eles — menos de 3s cada.</div>
+                  <div class="scene-fala">Sinal 2: seu perfil no Google tem foto ruim ou horário errado. Sinal 3: você não tem avaliações — ou pior, tem reclamação sem resposta.</div>
+                </div>
+              </div>
+
+              <div class="scene">
+                <div class="scene-left">
+                  <div class="scene-num">04</div>
+                  <div class="scene-time">15–22s</div>
+                  <div><span class="scene-type st-v">Câmera</span></div>
+                </div>
+                <div class="scene-right">
+                  <div class="scene-title">Virada emocional — volta para o rosto</div>
+                  <div class="scene-dir">Tom mais próximo, como conselho de amigo. Levanta o dedo indicador.</div>
+                  <div class="scene-fala">Enquanto isso, seu concorrente que fez o dever de casa está pegando todos esses clientes que deveriam ser seus.</div>
+                </div>
+              </div>
+
+              <div class="scene">
+                <div class="scene-left">
+                  <div class="scene-num">05</div>
+                  <div class="scene-time">22–30s</div>
+                  <div><span class="scene-type st-c">CTA</span></div>
+                </div>
+                <div class="scene-right">
+                  <div class="scene-title">Call to action — gatilho de comentário</div>
+                  <div class="scene-dir">Sorriso leve. Aponta para os comentários.</div>
+                  <div class="scene-fala">Comenta aqui embaixo: qual dos 3 sinais é o seu? Mando a solução direto no seu direct.</div>
+                  <div class="scene-tip">💡 O gatilho de comentário ("comenta qual é o seu") explode o alcance orgânico. É o elemento mais importante desse reel.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Texto da arte (thumbnail / capa do reel)</div>
+              <div class="field-arte">3 sinais que você está<br>perdendo clientes<br>no Google <strong>agora</strong></div>
+            </div>
+
+            <div class="field">
+              <div class="field-label">Copy (legenda)</div>
+              <div class="field-copy">3 sinais de que você está perdendo clientes no Google — agora.
+
+Se você se identificou com algum deles, não é coincidência.
+
+A maioria das empresas locais tem exatamente esses problemas e nem sabe que está deixando dinheiro na mesa todo dia.
+
+Comenta aqui qual sinal é o seu 👇 Mando o que fazer direto no direct.</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Hashtags</div>
+              <div class="field-hash">#GoogleMeuNegocio #MarketingDigital #BeFoundy #GoogleAds #PME #EmpreendedorDigital #VendasGoogle #MarketingLocal #NegocioLocal #PresencaDigital</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Objetivo</div>
+              <div><span class="goal-badge">⚡ Viralização + Comentários + Compartilhamentos</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-phone">
+        <div class="story-phone-header">
+          <div class="story-phone-title">Stories do Dia</div>
+          <div class="story-phone-sub">Quinta · 03/04 · 3 stories</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">1</div><span class="story-type-tag stt-dado">Teaser</span></div>
+          <div class="story-title-text">Teaser antes do reel</div>
+          <div class="story-desc">Publicar 1h antes. Fundo escuro, texto misterioso.</div>
+          <div class="story-fala">Daqui a pouco vai sair um vídeo que todo dono de negócio precisa ver. Ativa o sininho 🔔</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">2</div><span class="story-type-tag stt-dado">Repost</span></div>
+          <div class="story-title-text">Repost do Reel publicado</div>
+          <div class="story-desc">Após publicar o reel. Sticker "ASSISTE AÍ 👆"</div>
+          <div class="story-fala">Qual dos 3 sinais é o seu? Comenta no vídeo — a gente responde todo mundo hoje.</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">3</div><span class="story-type-tag stt-cta">Engajamento</span></div>
+          <div class="story-title-text">Resposta à enquete da segunda</div>
+          <div class="story-fala">Resultado: X% de vocês não aparece no Google. Isso não é falta de sorte — é falta de estratégia. E isso tem solução.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-divider"></div>
+
+  <!-- ══════════ SEXTA 04/04 ══════════ -->
+  <div class="section-title">Sexta-feira · 04 de Abril</div>
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-circle"><div class="day-circle-num">04</div><div class="day-circle-name">Sex</div></div>
+      <div><div class="day-title">Post de Feed + Stories de encerramento da semana</div><div class="day-sub">Feed: imagem · Google Maps · Local</div></div>
+    </div>
+    <div class="day-grid has-stories">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon ci-feed">📷</div>
+            <div class="card-header-info">
+              <div class="card-type ct-feed">Feed — Imagem</div>
+              <div class="card-title">"Sua empresa precisa ser encontrada por quem está perto"</div>
+              <div class="ch-badges"><span class="ch-badge ch-ig">Instagram</span><span class="ch-badge ch-fb">Facebook</span></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field">
+              <div class="field-label">Texto da arte</div>
+              <div class="field-arte">Sua empresa<br>precisa ser encontrada<br>por quem está<br><strong>por perto.</strong></div>
+            </div>
+            <div class="field">
+              <div class="field-label">Direção visual</div>
+              <div class="field-visual">Parte superior: foto de mão segurando celular com Google Maps aberto. Parte inferior branca com logo BeFoundy + formas geométricas azuis no canto esquerdo. Texto em preto escuro.</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Copy (legenda)</div>
+              <div class="field-copy">Sabe o que acontece enquanto você não está no Google?
+
+Seu cliente pega o celular, digita o que ele precisa e chama o concorrente que apareceu primeiro.
+
+Sua empresa precisa ser encontrada por quem está procurando. No lugar certo. Na hora certa.
+
+👉 A BeFoundy faz isso por você. Link na bio.</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Hashtags</div>
+              <div class="field-hash">#GoogleMaps #MarketingLocal #BeFoundy #PresencaDigital #GoogleMeuNegocio #NegocioLocal #ClientesGoogle #PMEBrasil #EmpreendedorBR #VendasDigitais</div>
+            </div>
+            <div class="field">
+              <div class="field-label">Objetivo</div>
+              <div><span class="goal-badge">⚡ Engajamento + Cliques no link</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="story-phone">
+        <div class="story-phone-header">
+          <div class="story-phone-title">Stories do Dia</div>
+          <div class="story-phone-sub">Sexta · 04/04 · 2 stories</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">1</div><span class="story-type-tag stt-dica">Dica</span></div>
+          <div class="story-title-text">Tarefa de fim de semana</div>
+          <div class="story-desc">Fundo branco com borda azul. Ícone de lupa.</div>
+          <div class="story-fala">Tarefa: pesquisa seu próprio negócio no Google agora. Foto boa? Horário certo? Avaliações respondidas? Se não — a gente precisa conversar.</div>
+        </div>
+        <div class="story-item">
+          <div class="story-num-row"><div class="story-bubble">2</div><span class="story-type-tag stt-cta">CTA</span></div>
+          <div class="story-title-text">CTA de fim de semana</div>
+          <div class="story-fala">Semana que vem a gente te ensina como corrigir tudo isso. Segue aqui pra não perder 👆</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
